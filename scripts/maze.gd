@@ -4,7 +4,7 @@ extends Node2D
 onready var Map = $TileMap
 const TreeGen = preload("res://util/TreeGen.gd")
 const GridUtil = preload("res://util/GridUtil.gd")
-
+var AgentPool = preload("res://ai/AgentPool.gd")
 
 signal ready_signal()
 signal continue_signal()
