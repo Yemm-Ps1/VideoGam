@@ -20,7 +20,7 @@ func _ready():
 
 func _on_Maze_ready_signal():
 
-	test_agent = AgentClass.new(grid)
+	test_agent = AgentClass.new(grid, 0.8)
 	test_agent.set_origin(origin.x, origin.y)
 	current_path = test_agent.consume_and_get_next_path()
 	_update_target_pos()
@@ -38,12 +38,12 @@ func _translated_pos():
 
 var old_distance_to_target = 1
 func _process(delta):
-	velocity = float(speed) * direction
-	position += velocity
 	var pos = _translated_pos()
 	if pos == target_pos:
 		print("Following Path")
 		_follow_path()
+	velocity = float(speed) * direction
+	position += velocity
 	var distance_to_target = pos.distance_to(target_pos)
 
 func _set_position(pos = target_pos):
@@ -61,11 +61,12 @@ func _follow_path():
 	if !current_path:
 		current_path = test_agent.consume_and_get_next_path() 
 		if !current_path:
-			velocity = Vector2.ZERO
+			speed = 0
 			return
 	_update_target_pos()
 	_update_direction()
 	current_path.pop_front()
+	
 	
 
 	
